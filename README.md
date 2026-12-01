@@ -115,7 +115,7 @@ Roles are enforced **server-side** with middleware on every protected route — 
 | Module | Scope | State |
 |---|---|---|
 | 0 | Environment, Laravel install, `.env`, git | Done |
-| 1 | Breeze auth, role field, role middleware, design tokens | Pending |
+| 1 | Breeze auth, role field, role middleware, design tokens | Done |
 | 2 | Migrations, models, relationships, seeders | Pending |
 | 3 | Tutor profile + subjects CRUD | Pending |
 | 4 | Availability slots CRUD | Pending |
