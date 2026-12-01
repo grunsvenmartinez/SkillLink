@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Student\SearchController;
 use App\Http\Controllers\TutorAvailabilityController;
 use App\Http\Controllers\TutorProfileController;
 use App\Http\Controllers\TutorSubjectController;
@@ -23,7 +25,7 @@ Route::get('/', function () {
         : redirect()->route('login');
 });
 
-Route::view('/dashboard', 'dashboard')
+Route::get('/dashboard', DashboardController::class)
     ->middleware(['auth'])
     ->name('dashboard');
 
@@ -31,6 +33,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+Route::middleware(['auth', 'role:student'])->group(function () {
+    Route::get('/search', [SearchController::class, 'index'])->name('search.index');
+    Route::get('/tutors/{tutor}', [SearchController::class, 'showTutor'])->name('tutors.show');
 });
 
 Route::middleware(['auth', 'role:tutor'])->prefix('tutor')->name('tutor.')->group(function () {

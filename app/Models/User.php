@@ -81,6 +81,18 @@ class User extends Authenticatable
     }
 
     /**
+     * Two-letter monogram used in tutor cards, e.g. "Maria Santos" => "MS".
+     */
+    public function initials(): string
+    {
+        $parts = preg_split('/\s+/', trim($this->name)) ?: [];
+        $first = $parts[0] ?? '';
+        $last = count($parts) > 1 ? $parts[count($parts) - 1] : '';
+
+        return mb_strtoupper(mb_substr($first, 0, 1).mb_substr($last, 0, 1));
+    }
+
+    /**
      * Only active accounts and active subjects are shown in search results.
      */
     public function scopeActive(Builder $query): Builder

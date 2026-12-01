@@ -15,19 +15,6 @@
     </x-slot>
 
     <div class="grid gap-6 md:grid-cols-2">
-        @if (Auth::user()->isStudent())
-            <div class="card">
-                <p class="eyebrow">Find help</p>
-                <h3 class="mt-2 font-display text-2xl font-bold uppercase tracking-wide text-cream">Course search</h3>
-                <p class="mt-2 text-sm leading-relaxed text-sage">
-                    Search by course code or subject name to see peer tutors, their ratings and their available schedules.
-                </p>
-                <p class="mt-4 inline-block rounded-lg border border-sage/20 px-3 py-1 text-xs uppercase tracking-[0.2em] text-sage">
-                    Arriving in the next modules
-                </p>
-            </div>
-        @endif
-
         @if (Auth::user()->isTutor())
             <a href="{{ route('tutor.dashboard') }}" class="card block transition duration-150 hover:border-accent/40">
                 <p class="eyebrow">Tutor tools</p>
