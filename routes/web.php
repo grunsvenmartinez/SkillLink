@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TutorProfileController;
+use App\Http\Controllers\TutorSubjectController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -31,7 +33,14 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware(['auth', 'role:tutor'])->prefix('tutor')->name('tutor.')->group(function () {
-    Route::view('/dashboard', 'tutor.dashboard')->name('dashboard');
+    Route::get('/dashboard', [TutorProfileController::class, 'dashboard'])->name('dashboard');
+
+    Route::get('/profile', [TutorProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [TutorProfileController::class, 'update'])->name('profile.update');
+
+    Route::get('/subjects', [TutorSubjectController::class, 'index'])->name('subjects.index');
+    Route::post('/subjects', [TutorSubjectController::class, 'store'])->name('subjects.store');
+    Route::delete('/subjects/{subject}', [TutorSubjectController::class, 'destroy'])->name('subjects.destroy');
 });
 
 Route::middleware(['auth', 'role:adviser'])->prefix('adviser')->name('adviser.')->group(function () {
