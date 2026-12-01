@@ -33,6 +33,39 @@ class UserFactory extends Factory
     }
 
     /**
+     * A student account (the default role).
+     */
+    public function student(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => \App\Models\User::ROLE_STUDENT,
+            'is_active' => true,
+        ]);
+    }
+
+    /**
+     * A tutor account.
+     */
+    public function tutor(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => \App\Models\User::ROLE_TUTOR,
+            'is_active' => true,
+        ]);
+    }
+
+    /**
+     * An adviser account. In the real system these only come from the seeder.
+     */
+    public function adviser(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => \App\Models\User::ROLE_ADVISER,
+            'is_active' => true,
+        ]);
+    }
+
+    /**
      * Indicate that the model's email address should be unverified.
      */
     public function unverified(): static
