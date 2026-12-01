@@ -16,6 +16,10 @@
                         <x-nav-link :href="route('search.index')" :active="request()->routeIs('search.*') || request()->routeIs('tutors.show')">
                             {{ __('Find a tutor') }}
                         </x-nav-link>
+
+                        <x-nav-link :href="route('bookings.index')" :active="request()->routeIs('bookings.*')">
+                            {{ __('My bookings') }}
+                        </x-nav-link>
                     @else
                         <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                             {{ __('Dashboard') }}
@@ -29,6 +33,10 @@
 
                         <x-nav-link :href="route('tutor.availability.index')" :active="request()->routeIs('tutor.availability.*')">
                             {{ __('Availability') }}
+                        </x-nav-link>
+
+                        <x-nav-link :href="route('tutor.requests.index')" :active="request()->routeIs('tutor.requests.*')">
+                            {{ __('Requests') }}
                         </x-nav-link>
                     @endif
 
@@ -96,6 +104,10 @@
                 <x-responsive-nav-link :href="route('search.index')" :active="request()->routeIs('search.*') || request()->routeIs('tutors.show')">
                     {{ __('Find a tutor') }}
                 </x-responsive-nav-link>
+
+                <x-responsive-nav-link :href="route('bookings.index')" :active="request()->routeIs('bookings.*')">
+                    {{ __('My bookings') }}
+                </x-responsive-nav-link>
             @else
                 <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                     {{ __('Dashboard') }}
@@ -109,6 +121,10 @@
 
                 <x-responsive-nav-link :href="route('tutor.availability.index')" :active="request()->routeIs('tutor.availability.*')">
                     {{ __('Availability') }}
+                </x-responsive-nav-link>
+
+                <x-responsive-nav-link :href="route('tutor.requests.index')" :active="request()->routeIs('tutor.requests.*')">
+                    {{ __('Requests') }}
                 </x-responsive-nav-link>
             @endif
 

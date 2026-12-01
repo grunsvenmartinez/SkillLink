@@ -18,6 +18,7 @@ class TutorProfileController extends Controller
         return view('tutor.dashboard', [
             'tutor' => $tutor,
             'openSlots' => $tutor->availabilitySlots->filter(fn ($slot) => $slot->isOpen())->count(),
+            'pendingRequests' => $request->user()->bookingRequestsAsTutor()->pending()->count(),
         ]);
     }
 

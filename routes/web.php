@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Student\SearchController;
 use App\Http\Controllers\TutorAvailabilityController;
+use App\Http\Controllers\TutorBookingRequestController;
 use App\Http\Controllers\TutorProfileController;
 use App\Http\Controllers\TutorSubjectController;
 use Illuminate\Support\Facades\Auth;
@@ -38,6 +40,9 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'role:student'])->group(function () {
     Route::get('/search', [SearchController::class, 'index'])->name('search.index');
     Route::get('/tutors/{tutor}', [SearchController::class, 'showTutor'])->name('tutors.show');
+
+    Route::get('/bookings', [BookingController::class, 'index'])->name('bookings.index');
+    Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.store');
 });
 
 Route::middleware(['auth', 'role:tutor'])->prefix('tutor')->name('tutor.')->group(function () {
@@ -53,6 +58,10 @@ Route::middleware(['auth', 'role:tutor'])->prefix('tutor')->name('tutor.')->grou
     Route::get('/availability', [TutorAvailabilityController::class, 'index'])->name('availability.index');
     Route::post('/availability', [TutorAvailabilityController::class, 'store'])->name('availability.store');
     Route::delete('/availability/{availabilitySlot}', [TutorAvailabilityController::class, 'destroy'])->name('availability.destroy');
+
+    Route::get('/requests', [TutorBookingRequestController::class, 'index'])->name('requests.index');
+    Route::post('/requests/{bookingRequest}/accept', [TutorBookingRequestController::class, 'accept'])->name('requests.accept');
+    Route::post('/requests/{bookingRequest}/decline', [TutorBookingRequestController::class, 'decline'])->name('requests.decline');
 });
 
 Route::middleware(['auth', 'role:adviser'])->prefix('adviser')->name('adviser.')->group(function () {

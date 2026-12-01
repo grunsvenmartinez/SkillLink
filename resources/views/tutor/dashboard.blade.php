@@ -65,6 +65,22 @@
             @endif
         </div>
 
+        <div class="card">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <p class="eyebrow">Requests</p>
+                    <h3 class="mt-2 font-display text-2xl font-bold uppercase tracking-wide text-cream">
+                        {{ $pendingRequests }} pending
+                    </h3>
+                    <p class="mt-2 text-sm text-sage">Students waiting for your answer on a slot.</p>
+                </div>
+
+                <a href="{{ route('tutor.requests.index') }}" class="shrink-0 font-display text-xs font-bold uppercase tracking-[0.2em] text-accent hover:text-accent/80">
+                    Open
+                </a>
+            </div>
+        </div>
+
         <div class="card md:col-span-2">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
