@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SkillLink Campus — ERD</title>
+    <style>
+        :root {
+            --ink: #111A15;
+            --deep: #10281F;
+            --accent: #F5C518;
+            --mint: #CFE3C8;
+            --sage: #AFC2B6;
+            --paper: #F2F5EF;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 32px;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: "Barlow", "Segoe UI", Arial, sans-serif;
+        }
+
+        header {
+            max-width: 1400px;
+            margin: 0 auto 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 3px solid var(--deep);
+            padding-bottom: 14px;
+        }
+
+        .eyebrow {
+            margin: 0;
+            font-size: 12px;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: #4d6457;
+        }
+
+        h1 {
+            margin: 4px 0 0;
+            font-size: 30px;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+        }
+
+        .meta {
+            font-size: 13px;
+            color: #4d6457;
+            text-align: right;
+            line-height: 1.5;
+        }
+
+        .board {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #fff;
+            border: 1px solid rgba(16, 40, 31, .15);
+            border-radius: 14px;
+            padding: 24px;
+            overflow-x: auto;
+        }
+
+        .mermaid { min-width: 900px; }
+
+        footer {
+            max-width: 1400px;
+            margin: 16px auto 0;
+            font-size: 12px;
+            color: #4d6457;
+        }
+
+        code { background: rgba(16, 40, 31, .08); padding: 1px 5px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <p class="eyebrow">SkillLink Campus · Group 4MAN</p>
+            <h1>Entity Relationship Diagram</h1>
+        </div>
+        <div class="meta">
+            MariaDB 10.4 · InnoDB · utf8mb4_unicode_ci<br>
+            7 application tables · 15 foreign keys · all ON DELETE RESTRICT
+        </div>
+    </header>
+
+    <div class="board">
+        <pre class="mermaid">
+erDiagram
+    users ||--o{ tutor_subjects : "teaches"
+    subjects ||--o{ tutor_subjects : "is taught by"
+    users ||--o{ availability_slots : "publishes"
+    users ||--o{ booking_requests : "requests as student"
+    users ||--o{ booking_requests : "receives as tutor"
+    subjects ||--o{ booking_requests : "is about"
+    availability_slots ||--o{ booking_requests : "is requested in"
+    booking_requests ||--|| sessions : "becomes"
+    availability_slots ||--o| sessions : "is scheduled as"
+    sessions ||--o| ratings : "is rated by"
+    users ||--o{ ratings : "writes as student"
+    users ||--o{ ratings : "receives as tutor"
+
+    users {
+        bigint id PK
+        varchar name
+        varchar email UK
+        varchar password "bcrypt hash"
+        enum role "student, tutor, adviser"
+        tinyint is_active
+        varchar headline
+        text bio
+    }
+
+    subjects {
+        bigint id PK
+        varchar course_code UK
+        varchar name
+        tinyint is_active
+    }
+
+    tutor_subjects {
+        bigint id PK
+        bigint tutor_id FK
+        bigint subject_id FK
+    }
+
+    availability_slots {
+        bigint id PK
+        bigint tutor_id FK
+        datetime starts_at "unique with tutor_id"
+        datetime ends_at
+        tinyint is_booked
+    }
+
+    booking_requests {
+        bigint id PK
+        bigint student_id FK
+        bigint tutor_id FK
+        bigint subject_id FK
+        bigint availability_slot_id FK
+        enum status "pending, accepted, declined, cancelled"
+        text note
+        timestamp responded_at
+    }
+
+    sessions {
+        bigint id PK
+        bigint booking_request_id FK "unique"
+        bigint availability_slot_id FK
+        bigint student_id FK
+        bigint tutor_id FK
+        bigint subject_id FK
+        datetime starts_at
+        datetime ends_at
+        varchar session_link
+        varchar meetup_location
+        enum status "scheduled, completed, cancelled"
+        timestamp completed_at
+    }
+
+    ratings {
+        bigint id PK
+        bigint session_id FK "unique"
+        bigint student_id FK
+        bigint tutor_id FK
+        tinyint score "1 to 5"
+        text comment
+    }
+        </pre>
+    </div>
+
+    <footer>
+        Render this file in a browser (<code>docs/erd.html</code>) and capture the diagram if MySQL Workbench or the
+        phpMyAdmin Designer is unavailable. The authoritative version is the reverse-engineered diagram from the live
+        database — see <code>docs/DATABASE.md</code>.
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                background: '#ffffff',
+                primaryColor: '#CFE3C8',
+                primaryTextColor: '#111A15',
+                primaryBorderColor: '#10281F',
+                lineColor: '#4d6457',
+                fontSize: '14px',
+            },
+        });
+    </script>
+</body>
+</html>

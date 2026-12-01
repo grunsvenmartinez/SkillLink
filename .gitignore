@@ -19,3 +19,6 @@ yarn-error.log
 /.vscode
 /.cloud-attachments
 /.freebuff
+
+# Full database dumps contain real accounts and password hashes — submit, never publish.
+database/exports/*_data_*.sql
