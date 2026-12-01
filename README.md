@@ -155,7 +155,7 @@ A tutor's average rating is never stored — it is calculated with a query over 
 | 1 | Breeze auth, role field, role middleware, design tokens | Done |
 | 2 | Migrations, models, relationships, seeders | Done |
 | 3 | Tutor profile + subjects CRUD | Done |
-| 4 | Availability slots CRUD | Pending |
+| 4 | Availability slots CRUD | Done |
 | 5 | Search and matching | Pending |
 | 6 | Booking request + accept transaction (double-booking protection) | Pending |
 | 7 | Ratings | Pending |
