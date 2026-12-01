@@ -3,10 +3,12 @@
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RatingController;
 use App\Http\Controllers\Student\SearchController;
 use App\Http\Controllers\TutorAvailabilityController;
 use App\Http\Controllers\TutorBookingRequestController;
 use App\Http\Controllers\TutorProfileController;
+use App\Http\Controllers\TutorSessionController;
 use App\Http\Controllers\TutorSubjectController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -43,6 +45,8 @@ Route::middleware(['auth', 'role:student'])->group(function () {
 
     Route::get('/bookings', [BookingController::class, 'index'])->name('bookings.index');
     Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.store');
+
+    Route::post('/sessions/{session}/rating', [RatingController::class, 'store'])->name('ratings.store');
 });
 
 Route::middleware(['auth', 'role:tutor'])->prefix('tutor')->name('tutor.')->group(function () {
@@ -62,6 +66,9 @@ Route::middleware(['auth', 'role:tutor'])->prefix('tutor')->name('tutor.')->grou
     Route::get('/requests', [TutorBookingRequestController::class, 'index'])->name('requests.index');
     Route::post('/requests/{bookingRequest}/accept', [TutorBookingRequestController::class, 'accept'])->name('requests.accept');
     Route::post('/requests/{bookingRequest}/decline', [TutorBookingRequestController::class, 'decline'])->name('requests.decline');
+
+    Route::get('/sessions', [TutorSessionController::class, 'index'])->name('sessions.index');
+    Route::post('/sessions/{session}/complete', [TutorSessionController::class, 'complete'])->name('sessions.complete');
 });
 
 Route::middleware(['auth', 'role:adviser'])->prefix('adviser')->name('adviser.')->group(function () {

@@ -92,6 +92,29 @@
         </div>
     </div>
 
+    @if ($reviews->isNotEmpty())
+        <div class="card mt-6">
+            <p class="eyebrow">Recent reviews</p>
+
+            <ul class="mt-3 grid gap-4 sm:grid-cols-2">
+                @foreach ($reviews as $review)
+                    <li class="rounded-xl border border-sage/15 bg-ink/30 p-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <p class="text-sm text-cream">{{ $review->student->name }}</p>
+                            <p class="font-display text-sm font-bold text-accent">&#9733; {{ $review->score }}/5</p>
+                        </div>
+
+                        @if ($review->comment)
+                            <p class="mt-2 text-sm italic text-sage">&ldquo;{{ $review->comment }}&rdquo;</p>
+                        @endif
+
+                        <p class="mt-2 text-[11px] uppercase tracking-wider text-sage/70">{{ $review->created_at->format('M j, Y') }}</p>
+                    </li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     @if ($slots->isNotEmpty() && $tutor->subjects->isNotEmpty())
         <div class="card mt-6">
             <p class="eyebrow">Booking request</p>

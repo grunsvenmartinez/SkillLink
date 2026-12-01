@@ -12,6 +12,16 @@
         </div>
     </x-slot>
 
+    @if ($errors->any())
+        <div class="mb-6 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+            <ul class="space-y-1">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     @if ($bookings->isEmpty())
         <div class="card text-center">
             <p class="eyebrow">Nothing booked yet</p>
@@ -80,6 +90,52 @@
 
                                 @if ($booking->session->meetup_location)
                                     <p class="text-sage">Meetup location: <span class="text-cream">{{ $booking->session->meetup_location }}</span></p>
+                                @endif
+                            </div>
+
+                            <div class="mt-4 border-t border-accent/20 pt-4">
+                                @if ($booking->session->isCompleted())
+                                    @if ($booking->session->rating)
+                                        <p class="text-sm text-mint">
+                                            Your rating:
+                                            <span class="font-display font-bold text-accent">&#9733; {{ $booking->session->rating->score }}/5</span>
+                                        </p>
+                                        @if ($booking->session->rating->comment)
+                                            <p class="mt-1 text-sm italic text-sage">&ldquo;{{ $booking->session->rating->comment }}&rdquo;</p>
+                                        @endif
+                                    @else
+                                        <form method="POST" action="{{ route('ratings.store', $booking->session) }}" class="space-y-3">
+                                            @csrf
+
+                                            <div>
+                                                <x-input-label :value="__('Rate this session')" />
+
+                                                <div class="mt-2 flex flex-wrap gap-2">
+                                                    @for ($score = 1; $score <= 5; $score++)
+                                                        <label class="cursor-pointer">
+                                                            <input type="radio" name="score" value="{{ $score }}" class="peer sr-only" @checked(old('score') == $score)>
+                                                            <span class="inline-flex items-center rounded-lg border border-sage/25 px-3 py-1.5 text-sm text-sage transition peer-checked:border-accent peer-checked:bg-accent/10 peer-checked:text-accent peer-focus:ring-2 peer-focus:ring-accent/60">
+                                                                {{ $score }} &#9733;
+                                                            </span>
+                                                        </label>
+                                                    @endfor
+                                                </div>
+
+                                                <x-input-error :messages="$errors->get('score')" class="mt-2" />
+                                            </div>
+
+                                            <div>
+                                                <textarea name="comment" rows="2" maxlength="500"
+                                                            class="block w-full rounded-lg border-sage/25 bg-ink/50 text-cream placeholder-sage/50 shadow-sm focus:border-accent focus:ring-accent"
+                                                            placeholder="How was the session? (optional)">{{ old('comment') }}</textarea>
+                                                <x-input-error :messages="$errors->get('comment')" class="mt-2" />
+                                            </div>
+
+                                            <x-primary-button>{{ __('Submit rating') }}</x-primary-button>
+                                        </form>
+                                    @endif
+                                @else
+                                    <p class="text-xs uppercase tracking-[0.2em] text-sage">Your tutor marks this session completed after it happens — then you can rate it.</p>
                                 @endif
                             </div>
                         </div>

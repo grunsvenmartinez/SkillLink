@@ -92,8 +92,10 @@ class SearchController extends Controller
             'tutor' => $tutor,
             'slots' => $slots,
             'groupedSlots' => $slots->groupBy(fn ($slot) => $slot->starts_at->format('l, F j, Y')),
+            // Average and count always come from a query over ratings, never a stored column.
             'averageRating' => $tutor->ratingsReceived()->avg('score'),
             'ratingCount' => $tutor->ratingsReceived()->count(),
+            'reviews' => $tutor->ratingsReceived()->with('student')->latest()->limit(6)->get(),
         ]);
     }
 }

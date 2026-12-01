@@ -158,7 +158,7 @@ A tutor's average rating is never stored — it is calculated with a query over 
 | 4 | Availability slots CRUD | Done |
 | 5 | Search and matching | Done |
 | 6 | Booking request + accept transaction (double-booking protection) | Done |
-| 7 | Ratings | Pending |
+| 7 | Ratings | Done |
 | 8 | Activity report + Chart.js | Pending |
 | 9 | Polish, feature tests, README, deployment notes | Pending |
 | 10 | Database export and ERD screenshots | Pending |

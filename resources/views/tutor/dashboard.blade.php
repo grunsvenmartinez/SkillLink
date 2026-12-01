@@ -68,6 +68,26 @@
         <div class="card">
             <div class="flex items-start justify-between gap-4">
                 <div>
+                    <p class="eyebrow">Rating</p>
+
+                    @if ($ratingCount > 0)
+                        <h3 class="mt-2 font-display text-2xl font-bold text-accent">&#9733; {{ number_format($averageRating, 1) }}</h3>
+                        <p class="mt-2 text-sm text-sage">from {{ $ratingCount }} {{ Str::plural('review', $ratingCount) }}</p>
+                    @else
+                        <h3 class="mt-2 font-display text-2xl font-bold uppercase tracking-wide text-cream">No ratings yet</h3>
+                        <p class="mt-2 text-sm text-sage">Students rate a session once you mark it completed.</p>
+                    @endif
+                </div>
+
+                <a href="{{ route('tutor.sessions.index') }}" class="shrink-0 font-display text-xs font-bold uppercase tracking-[0.2em] text-accent hover:text-accent/80">
+                    Sessions
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="flex items-start justify-between gap-4">
+                <div>
                     <p class="eyebrow">Requests</p>
                     <h3 class="mt-2 font-display text-2xl font-bold uppercase tracking-wide text-cream">
                         {{ $pendingRequests }} pending
