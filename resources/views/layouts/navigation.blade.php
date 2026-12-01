@@ -17,8 +17,12 @@
                     </x-nav-link>
 
                     @if (Auth::user()->isTutor())
-                        <x-nav-link :href="route('tutor.dashboard')" :active="request()->routeIs('tutor.*')">
+                        <x-nav-link :href="route('tutor.dashboard')" :active="request()->routeIs('tutor.dashboard')">
                             {{ __('Tutor tools') }}
+                        </x-nav-link>
+
+                        <x-nav-link :href="route('tutor.availability.index')" :active="request()->routeIs('tutor.availability.*')">
+                            {{ __('Availability') }}
                         </x-nav-link>
                     @endif
 
@@ -87,8 +91,12 @@
             </x-responsive-nav-link>
 
             @if (Auth::user()->isTutor())
-                <x-responsive-nav-link :href="route('tutor.dashboard')" :active="request()->routeIs('tutor.*')">
+                <x-responsive-nav-link :href="route('tutor.dashboard')" :active="request()->routeIs('tutor.dashboard')">
                     {{ __('Tutor tools') }}
+                </x-responsive-nav-link>
+
+                <x-responsive-nav-link :href="route('tutor.availability.index')" :active="request()->routeIs('tutor.availability.*')">
+                    {{ __('Availability') }}
                 </x-responsive-nav-link>
             @endif
 

@@ -73,12 +73,12 @@
                         {{ $openSlots }} open {{ Str::plural('slot', $openSlots) }}
                     </h3>
                     <p class="mt-2 text-sm text-sage">
-                        Availability slot management is the next module, so these numbers still come from the seeder.
+                        Open the times you can teach. A slot is marked booked as soon as you accept a request for it.
                     </p>
                 </div>
 
-                <a href="{{ route('dashboard') }}" class="font-display text-xs font-bold uppercase tracking-[0.2em] text-accent hover:text-accent/80">
-                    Back to dashboard
+                <a href="{{ route('tutor.availability.index') }}" class="font-display text-xs font-bold uppercase tracking-[0.2em] text-accent hover:text-accent/80">
+                    Manage availability &rarr;
                 </a>
             </div>
         </div>

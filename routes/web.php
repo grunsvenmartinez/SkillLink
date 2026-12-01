@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TutorAvailabilityController;
 use App\Http\Controllers\TutorProfileController;
 use App\Http\Controllers\TutorSubjectController;
 use Illuminate\Support\Facades\Auth;
@@ -41,6 +42,10 @@ Route::middleware(['auth', 'role:tutor'])->prefix('tutor')->name('tutor.')->grou
     Route::get('/subjects', [TutorSubjectController::class, 'index'])->name('subjects.index');
     Route::post('/subjects', [TutorSubjectController::class, 'store'])->name('subjects.store');
     Route::delete('/subjects/{subject}', [TutorSubjectController::class, 'destroy'])->name('subjects.destroy');
+
+    Route::get('/availability', [TutorAvailabilityController::class, 'index'])->name('availability.index');
+    Route::post('/availability', [TutorAvailabilityController::class, 'store'])->name('availability.store');
+    Route::delete('/availability/{availabilitySlot}', [TutorAvailabilityController::class, 'destroy'])->name('availability.destroy');
 });
 
 Route::middleware(['auth', 'role:adviser'])->prefix('adviser')->name('adviser.')->group(function () {
