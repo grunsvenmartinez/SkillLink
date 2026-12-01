@@ -108,6 +108,43 @@ campus meetup location.
 
 Roles are enforced **server-side** with middleware on every protected route — not by hiding buttons.
 
+### Sample accounts (`php artisan migrate --seed`)
+
+Every seeded account uses the password **`password`**.
+
+| Role | Name | Email |
+|---|---|---|
+| Adviser | Dr. Elena Bautista | `adviser@skillink.test` |
+| Tutor | Maria Santos | `maria.santos@skillink.test` |
+| Tutor | Paolo Reyes | `paolo.reyes@skillink.test` |
+| Tutor | Angela Cruz | `angela.cruz@skillink.test` |
+| Tutor | Miguel Dela Torre | `miguel.delatorre@skillink.test` |
+| Student | Bea Lopez | `bea.lopez@skillink.test` |
+| Student | Ken Tan | `ken.tan@skillink.test` |
+| Student | Rica Mendoza | `rica.mendoza@skillink.test` |
+| Student | Sam Villanueva | `sam.villanueva@skillink.test` |
+| Student | Nina Ocampo | `nina.ocampo@skillink.test` |
+
+The seeders are idempotent — re-running `php artisan db:seed` updates the same rows instead of duplicating them.
+
+---
+
+## Data model
+
+All tables are InnoDB and reachable only through Laravel migrations. Every foreign key uses `ON DELETE RESTRICT`, and `users` / `subjects` are deactivated with `is_active` instead of being deleted.
+
+| Table | Purpose | Key rules |
+|---|---|---|
+| `users` | Students, tutors and the adviser | `role` enum, `is_active` flag, tutor `headline` / `bio` |
+| `subjects` | Course codes and names | `course_code` unique, `is_active` flag |
+| `tutor_subjects` | Which subjects a tutor teaches | unique `(tutor_id, subject_id)` |
+| `availability_slots` | A tutor's open session times | unique `(tutor_id, starts_at)`, `is_booked` flag |
+| `booking_requests` | A student asking a tutor for a slot | status: pending / accepted / declined / cancelled |
+| `sessions` | The booked tutoring session | unique `booking_request_id` (one session per accepted request) |
+| `ratings` | Student feedback after a session | unique `session_id` (one rating per session), score 1–5 |
+
+A tutor's average rating is never stored — it is calculated with a query over `ratings`.
+
 ---
 
 ## Project status
@@ -116,7 +153,7 @@ Roles are enforced **server-side** with middleware on every protected route — 
 |---|---|---|
 | 0 | Environment, Laravel install, `.env`, git | Done |
 | 1 | Breeze auth, role field, role middleware, design tokens | Done |
-| 2 | Migrations, models, relationships, seeders | Pending |
+| 2 | Migrations, models, relationships, seeders | Done |
 | 3 | Tutor profile + subjects CRUD | Pending |
 | 4 | Availability slots CRUD | Pending |
 | 5 | Search and matching | Pending |

@@ -3,7 +3,10 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -28,6 +31,9 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'is_active',
+        'headline',
+        'bio',
     ];
 
     /**
@@ -48,6 +54,7 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
+        'is_active' => 'boolean',
     ];
 
     /**
@@ -71,5 +78,62 @@ class User extends Authenticatable
     public function isAdviser(): bool
     {
         return $this->hasRole(self::ROLE_ADVISER);
+    }
+
+    /**
+     * Only active accounts and active subjects are shown in search results.
+     */
+    public function scopeActive(Builder $query): Builder
+    {
+        return $query->where('is_active', true);
+    }
+
+    /**
+     * Subjects a tutor teaches (many-to-many through tutor_subjects).
+     */
+    public function subjects(): BelongsToMany
+    {
+        return $this->belongsToMany(Subject::class, 'tutor_subjects', 'tutor_id', 'subject_id')
+            ->withTimestamps();
+    }
+
+    public function tutorSubjects(): HasMany
+    {
+        return $this->hasMany(TutorSubject::class, 'tutor_id');
+    }
+
+    public function availabilitySlots(): HasMany
+    {
+        return $this->hasMany(AvailabilitySlot::class, 'tutor_id');
+    }
+
+    public function bookingRequestsAsStudent(): HasMany
+    {
+        return $this->hasMany(BookingRequest::class, 'student_id');
+    }
+
+    public function bookingRequestsAsTutor(): HasMany
+    {
+        return $this->hasMany(BookingRequest::class, 'tutor_id');
+    }
+
+    public function sessionsAsStudent(): HasMany
+    {
+        return $this->hasMany(Session::class, 'student_id');
+    }
+
+    public function sessionsAsTutor(): HasMany
+    {
+        return $this->hasMany(Session::class, 'tutor_id');
+    }
+
+    public function ratingsGiven(): HasMany
+    {
+        return $this->hasMany(Rating::class, 'student_id');
+    }
+
+    public function ratingsReceived(): HasMany
+    {
+        return $this->hasMany(Rating::class, 'tutor_id');
     }
 }
