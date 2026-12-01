@@ -91,4 +91,62 @@
             @endif
         </div>
     </div>
+
+    @if ($slots->isNotEmpty() && $tutor->subjects->isNotEmpty())
+        <div class="card mt-6">
+            <p class="eyebrow">Booking request</p>
+            <h3 class="mt-2 font-display text-2xl font-bold uppercase tracking-wide text-cream">Request a session</h3>
+            <p class="mt-2 text-sm text-sage">
+                Pick the subject and one of {{ $tutor->name }}'s open slots. The tutor accepts or declines,
+                and the confirmed session appears on your bookings page.
+            </p>
+
+            <form method="POST" action="{{ route('bookings.store') }}" class="mt-5 grid gap-4 md:grid-cols-2">
+                @csrf
+                <input type="hidden" name="tutor_id" value="{{ $tutor->id }}">
+
+                <div>
+                    <x-input-label for="subject_id" :value="__('Subject')" />
+                    <select id="subject_id" name="subject_id"
+                            class="mt-1 block w-full rounded-lg border-sage/25 bg-ink/50 py-2 text-sm text-cream focus:border-accent focus:ring-accent">
+                        @foreach ($tutor->subjects as $subject)
+                            <option value="{{ $subject->id }}" @selected(old('subject_id') == $subject->id)>
+                                {{ $subject->course_code }} — {{ $subject->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                    <x-input-error :messages="$errors->get('subject_id')" class="mt-2" />
+                </div>
+
+                <div>
+                    <x-input-label for="availability_slot_id" :value="__('Slot')" />
+                    <select id="availability_slot_id" name="availability_slot_id"
+                            class="mt-1 block w-full rounded-lg border-sage/25 bg-ink/50 py-2 text-sm text-cream focus:border-accent focus:ring-accent">
+                        @foreach ($groupedSlots as $day => $daySlots)
+                            <optgroup label="{{ $day }}">
+                                @foreach ($daySlots as $slot)
+                                    <option value="{{ $slot->id }}" @selected(old('availability_slot_id') == $slot->id)>
+                                        {{ $slot->starts_at->format('g:i A') }} – {{ $slot->ends_at->format('g:i A') }}
+                                    </option>
+                                @endforeach
+                            </optgroup>
+                        @endforeach
+                    </select>
+                    <x-input-error :messages="$errors->get('availability_slot_id')" class="mt-2" />
+                </div>
+
+                <div class="md:col-span-2">
+                    <x-input-label for="note" :value="__('What do you need help with? (optional)')" />
+                    <textarea id="note" name="note" rows="3" maxlength="500"
+                                class="mt-1 block w-full rounded-lg border-sage/25 bg-ink/50 text-cream placeholder-sage/50 shadow-sm focus:border-accent focus:ring-accent"
+                                placeholder="Chapter 4 joins and normalization, please.">{{ old('note') }}</textarea>
+                    <x-input-error :messages="$errors->get('note')" class="mt-2" />
+                </div>
+
+                <div class="md:col-span-2">
+                    <x-primary-button>{{ __('Send booking request') }}</x-primary-button>
+                </div>
+            </form>
+        </div>
+    @endif
 </x-app-layout>
