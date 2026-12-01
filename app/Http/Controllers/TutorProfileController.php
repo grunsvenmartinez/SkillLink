@@ -19,6 +19,8 @@ class TutorProfileController extends Controller
             'tutor' => $tutor,
             'openSlots' => $tutor->availabilitySlots->filter(fn ($slot) => $slot->isOpen())->count(),
             'pendingRequests' => $request->user()->bookingRequestsAsTutor()->pending()->count(),
+            'averageRating' => $request->user()->ratingsReceived()->avg('score'),
+            'ratingCount' => $request->user()->ratingsReceived()->count(),
         ]);
     }
 

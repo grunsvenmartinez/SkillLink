@@ -38,6 +38,10 @@
                         <x-nav-link :href="route('tutor.requests.index')" :active="request()->routeIs('tutor.requests.*')">
                             {{ __('Requests') }}
                         </x-nav-link>
+
+                        <x-nav-link :href="route('tutor.sessions.index')" :active="request()->routeIs('tutor.sessions.*')">
+                            {{ __('Sessions') }}
+                        </x-nav-link>
                     @endif
 
                     @if (Auth::user()->isAdviser())
@@ -125,6 +129,10 @@
 
                 <x-responsive-nav-link :href="route('tutor.requests.index')" :active="request()->routeIs('tutor.requests.*')">
                     {{ __('Requests') }}
+                </x-responsive-nav-link>
+
+                <x-responsive-nav-link :href="route('tutor.sessions.index')" :active="request()->routeIs('tutor.sessions.*')">
+                    {{ __('Sessions') }}
                 </x-responsive-nav-link>
             @endif
 
