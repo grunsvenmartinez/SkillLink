@@ -18,7 +18,14 @@ class AvailabilitySlotSeeder extends Seeder
         $monday = Carbon::now()->next(Carbon::MONDAY)->startOfDay();
         $times = [['10:00', '11:00'], ['14:00', '15:00']];
 
-        $tutors = User::where('role', User::ROLE_TUTOR)->where('is_active', true)->get();
+        // Only the demo tutors: a real registered tutor's account must not get
+        // slots created for it by running the seeder.
+        $tutors = User::whereIn('email', [
+            'maria.santos@skillink.test',
+            'paolo.reyes@skillink.test',
+            'angela.cruz@skillink.test',
+            'miguel.delatorre@skillink.test',
+        ])->where('role', User::ROLE_TUTOR)->get();
 
         foreach ($tutors as $tutor) {
             foreach ([0, 1, 2] as $dayOffset) {

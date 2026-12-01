@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdviserReportController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
@@ -72,7 +73,8 @@ Route::middleware(['auth', 'role:tutor'])->prefix('tutor')->name('tutor.')->grou
 });
 
 Route::middleware(['auth', 'role:adviser'])->prefix('adviser')->name('adviser.')->group(function () {
-    Route::view('/dashboard', 'adviser.dashboard')->name('dashboard');
+    Route::get('/report', AdviserReportController::class)->name('report');
+    Route::get('/dashboard', fn () => redirect()->route('adviser.report'))->name('dashboard');
 });
 
 require __DIR__.'/auth.php';

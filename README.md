@@ -127,6 +127,8 @@ Every seeded account uses the password **`password`**.
 
 The seeders are idempotent — re-running `php artisan db:seed` updates the same rows instead of duplicating them.
 
+Seeding also creates demo tutoring history so the adviser report is never empty on a fresh install: five sessions across four subjects (four completed, one scheduled) and three ratings. Miguel has no sessions on purpose, to demonstrate the LEFT JOIN that keeps zero-activity tutors in the report.
+
 ---
 
 ## Data model
@@ -159,7 +161,7 @@ A tutor's average rating is never stored — it is calculated with a query over 
 | 5 | Search and matching | Done |
 | 6 | Booking request + accept transaction (double-booking protection) | Done |
 | 7 | Ratings | Done |
-| 8 | Activity report + Chart.js | Pending |
+| 8 | Activity report + Chart.js | Done |
 | 9 | Polish, feature tests, README, deployment notes | Pending |
 | 10 | Database export and ERD screenshots | Pending |
 
