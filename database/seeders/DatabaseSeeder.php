@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             SubjectSeeder::class,
             UserSeeder::class,
             AvailabilitySlotSeeder::class,
+            DemoActivitySeeder::class,
         ]);
     }
 }

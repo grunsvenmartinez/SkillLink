@@ -45,7 +45,7 @@
                     @endif
 
                     @if (Auth::user()->isAdviser())
-                        <x-nav-link :href="route('adviser.dashboard')" :active="request()->routeIs('adviser.*')">
+                        <x-nav-link :href="route('adviser.report')" :active="request()->routeIs('adviser.*')">
                             {{ __('Activity report') }}
                         </x-nav-link>
                     @endif
@@ -137,7 +137,7 @@
             @endif
 
             @if (Auth::user()->isAdviser())
-                <x-responsive-nav-link :href="route('adviser.dashboard')" :active="request()->routeIs('adviser.*')">
+                <x-responsive-nav-link :href="route('adviser.report')" :active="request()->routeIs('adviser.*')">
                     {{ __('Activity report') }}
                 </x-responsive-nav-link>
             @endif
