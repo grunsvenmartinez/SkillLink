@@ -98,6 +98,24 @@ campus meetup location.
 
 ---
 
+## Running the tests
+
+```bash
+php artisan test
+```
+
+The suite runs against an **in-memory SQLite** database (configured in `phpunit.xml`), so
+`RefreshDatabase` never touches the MySQL data in `skillink_campus` — it is safe to run while the
+app is in use. Every test builds its own rows, so the result does not depend on the seeders.
+
+| File | What it proves |
+|---|---|
+| `tests/Feature/AuthTest.php` | Registration as student/tutor, adviser role rejected server-side, BCrypt hashing, login/logout, wrong-password rejection, guest redirects |
+| `tests/Feature/RoleAccessTest.php` | The `role` middleware on every protected route group — students cannot reach tutor/adviser screens, tutors cannot reach student screens, adviser only sees the report, and writes are blocked too, not just page views |
+| `tests/Feature/BookingAcceptTest.php` | The accept transaction: session + slot flag + request status written together, rollback when a second student races for the same slot, no double accept, no past slot, other tutors get 404, students get 403 |
+
+---
+
 ## Roles
 
 | Role | How it is created | What they can do |
@@ -149,6 +167,43 @@ A tutor's average rating is never stored — it is calculated with a query over 
 
 ---
 
+## Security notes
+
+- **Passwords** are hashed with BCrypt (`Hash::make`); the plain value is never stored or logged. Login uses Laravel's session guard, not a hand-rolled cookie.
+- **Sessions and CSRF**: every state-changing form is a `POST` with `@csrf`, so a request without a valid token is rejected before the controller runs.
+- **Authorisation is server-side**: the `role` middleware guards each route group, and every record is re-checked for ownership — another tutor's booking request returns **404**, not a hidden button.
+- **Validation** happens in the controller on every input (role whitelist, 1–5 rating, link *or* meetup location, future-only slots). The browser only mirrors those rules.
+- **SQL** goes through Eloquent/the query builder with bound parameters; `LIKE` search input is escaped so `%` and `_` are literal.
+- **Double booking** is stopped three ways: the `lockForUpdate` transaction, the `is_booked` flag, and a unique index on `(tutor_id, starts_at)` as the last line of defence.
+- **Ratings** are limited by a unique index on `session_id` plus a check that the rater is that session's student and the session is completed.
+
+---
+
+## Deployment notes
+
+This is a standard PHP/Laravel application. It needs a PHP host or VPS with MySQL — it will not run on a
+static host, Netlify/Vercel, or any platform without PHP.
+
+1. **Server**: PHP 8.1+ with `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `zip`, `curl`; MySQL 5.7+/MariaDB 10.3+; Node 18+ only to build assets.
+2. **Document root** must be the `public/` directory, never the project root — `.env`, `storage/` and the source must stay outside the web root.
+3. **Dependencies**: `composer install --no-dev --optimize-autoloader --no-blocking`.
+4. **`.env`**: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://your-domain`, `APP_KEY` generated on the server, a dedicated MySQL user (not `root`) with only the privileges the app needs, and real SMTP credentials if mail is enabled.
+5. **Assets**: `npm ci && npm run build`, then deploy the generated `public/build` directory (or build on the server).
+6. **Schema**: `php artisan migrate --force`. Never run `migrate:fresh` or `db:wipe` against a live database — it destroys real bookings.
+7. **Caches**: `php artisan config:cache && php artisan route:cache && php artisan view:cache`; clear them (`php artisan optimize:clear`) after every deploy that changes config or routes.
+8. **Permissions**: `storage/` and `bootstrap/cache/` writable by the web-server user; everything else read-only.
+9. **HTTPS** with a valid certificate, and `SESSION_SECURE_COOKIE=true` in `.env` so the session cookie is only sent over TLS.
+10. **Serving**: Apache/nginx with `php-fpm` (`php artisan serve` is for development only). Point the vhost at `public/` and let Laravel's front controller handle routing.
+11. **Backups**: a nightly `mysqldump` of `skillink_campus` plus the `storage/app` directory; test a restore before the defense.
+
+Operational notes:
+
+- **Chart.js** is loaded from the jsDelivr CDN, so the adviser report needs outbound internet access in the browser. To run fully offline, download `chart.umd.min.js` into `public/vendor/` and change the one `<script src>` in `resources/views/adviser/report.blade.php`.
+- **Queues** are not used (`QUEUE_CONNECTION=sync`) and `MAIL_MAILER=log` writes mail to `storage/logs/laravel.log`, so no worker or mail service is required for the demo. Switching to real email means setting the SMTP values and running `php artisan queue:work` only if a queued mailer is chosen.
+- **Upgrading**: Laravel 10 is the last release supporting PHP 8.1. Moving to PHP 8.2+ on the host allows Laravel 11/12, which is the recommended path before any long-term production use.
+
+---
+
 ## Project status
 
 | Module | Scope | State |
@@ -162,7 +217,7 @@ A tutor's average rating is never stored — it is calculated with a query over 
 | 6 | Booking request + accept transaction (double-booking protection) | Done |
 | 7 | Ratings | Done |
 | 8 | Activity report + Chart.js | Done |
-| 9 | Polish, feature tests, README, deployment notes | Pending |
+| 9 | Polish, feature tests, README, deployment notes | Done |
 | 10 | Database export and ERD screenshots | Pending |
 
 ## Future improvements (out of scope for this capstone)

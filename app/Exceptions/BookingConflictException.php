@@ -9,6 +9,4 @@ use RuntimeException;
  * accepted (already answered, slot taken, slot in the past). The transaction
  * rolls back and the message is shown to the tutor.
  */
-class BookingConflictException extends RuntimeException
-{
-}
+class BookingConflictException extends RuntimeException {}
