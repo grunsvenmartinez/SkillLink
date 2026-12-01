@@ -12,6 +12,12 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
+    public const ROLE_STUDENT = 'student';
+
+    public const ROLE_TUTOR = 'tutor';
+
+    public const ROLE_ADVISER = 'adviser';
+
     /**
      * The attributes that are mass assignable.
      *
@@ -21,6 +27,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -42,4 +49,27 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    /**
+     * Check the account role against one or more allowed roles.
+     */
+    public function hasRole(string ...$roles): bool
+    {
+        return in_array($this->role, $roles, true);
+    }
+
+    public function isStudent(): bool
+    {
+        return $this->hasRole(self::ROLE_STUDENT);
+    }
+
+    public function isTutor(): bool
+    {
+        return $this->hasRole(self::ROLE_TUTOR);
+    }
+
+    public function isAdviser(): bool
+    {
+        return $this->hasRole(self::ROLE_ADVISER);
+    }
 }

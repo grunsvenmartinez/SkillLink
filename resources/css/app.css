@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply bg-ink font-sans text-cream antialiased;
+    }
+
+    h1,
+    h2,
+    h3 {
+        @apply font-display tracking-wide;
+    }
+}
+
+@layer components {
+    /* Deep green panel used for cards, lists and forms. */
+    .card {
+        @apply rounded-2xl border border-sage/15 bg-panel p-6;
+    }
+
+    /* Small uppercase label used above headings. */
+    .eyebrow {
+        @apply text-xs uppercase tracking-[0.3em] text-sage;
+    }
+}
