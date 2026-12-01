@@ -1,24 +1,86 @@
 <x-app-layout>
     <x-slot name="header">
-        <div>
-            <p class="eyebrow">Tutor tools</p>
-            <h2 class="mt-1 font-display text-3xl font-bold uppercase tracking-wide text-cream">Tutoring setup</h2>
+        <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+                <p class="eyebrow">Tutor tools</p>
+                <h2 class="mt-1 font-display text-3xl font-bold uppercase tracking-wide text-cream">Tutoring setup</h2>
+            </div>
+
+            <span class="rounded-full border border-accent/40 bg-accent/10 px-4 py-1 font-display text-xs font-bold uppercase tracking-[0.2em] text-accent">
+                {{ $tutor->subjects->count() }} {{ Str::plural('subject', $tutor->subjects->count()) }}
+            </span>
         </div>
     </x-slot>
 
+    @if (blank($tutor->headline) || blank($tutor->bio))
+        <div class="mb-6 rounded-xl border border-accent/30 bg-accent/10 px-4 py-3 text-sm text-cream">
+            Your profile is still incomplete. Add a headline and a short bio so students know what you tutor —
+            <a href="{{ route('tutor.profile.edit') }}" class="font-semibold text-accent underline underline-offset-4">finish your profile</a>.
+        </div>
+    @endif
+
     <div class="grid gap-6 md:grid-cols-2">
         <div class="card">
-            <h3 class="font-display text-2xl font-bold uppercase tracking-wide text-cream">Profile &amp; subjects</h3>
-            <p class="mt-2 text-sm leading-relaxed text-sage">
-                Describe what you tutor, add the course codes you can help with, and keep your introduction current.
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <p class="eyebrow">Profile</p>
+                    <h3 class="mt-2 font-display text-2xl font-bold uppercase tracking-wide text-cream">{{ $tutor->name }}</h3>
+                    <p class="mt-1 text-sm text-mint">{{ $tutor->headline ?: 'No headline yet' }}</p>
+                </div>
+
+                <a href="{{ route('tutor.profile.edit') }}" class="shrink-0 font-display text-xs font-bold uppercase tracking-[0.2em] text-accent hover:text-accent/80">
+                    Edit
+                </a>
+            </div>
+
+            <p class="mt-4 text-sm leading-relaxed text-sage">
+                {{ $tutor->bio ?: 'Students see this space for your introduction and teaching style.' }}
             </p>
         </div>
 
         <div class="card">
-            <h3 class="font-display text-2xl font-bold uppercase tracking-wide text-cream">Availability</h3>
-            <p class="mt-2 text-sm leading-relaxed text-sage">
-                Open weekly time slots so students can request a session that already fits your schedule.
-            </p>
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <p class="eyebrow">Subjects</p>
+                    <h3 class="mt-2 font-display text-2xl font-bold uppercase tracking-wide text-cream">What you teach</h3>
+                </div>
+
+                <a href="{{ route('tutor.subjects.index') }}" class="shrink-0 font-display text-xs font-bold uppercase tracking-[0.2em] text-accent hover:text-accent/80">
+                    Manage
+                </a>
+            </div>
+
+            @if ($tutor->subjects->isEmpty())
+                <p class="mt-4 text-sm text-sage">
+                    No subjects listed yet. Add the course codes you can tutor so students can find you.
+                </p>
+            @else
+                <ul class="mt-4 flex flex-wrap gap-2">
+                    @foreach ($tutor->subjects as $subject)
+                        <li class="rounded-lg border border-sage/20 bg-ink/40 px-3 py-1.5 text-xs uppercase tracking-wider text-mint">
+                            {{ $subject->course_code }}
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
+        </div>
+
+        <div class="card md:col-span-2">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <p class="eyebrow">Availability</p>
+                    <h3 class="mt-2 font-display text-2xl font-bold uppercase tracking-wide text-cream">
+                        {{ $openSlots }} open {{ Str::plural('slot', $openSlots) }}
+                    </h3>
+                    <p class="mt-2 text-sm text-sage">
+                        Availability slot management is the next module, so these numbers still come from the seeder.
+                    </p>
+                </div>
+
+                <a href="{{ route('dashboard') }}" class="font-display text-xs font-bold uppercase tracking-[0.2em] text-accent hover:text-accent/80">
+                    Back to dashboard
+                </a>
+            </div>
         </div>
     </div>
 </x-app-layout>
