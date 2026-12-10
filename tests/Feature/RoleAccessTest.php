@@ -14,6 +14,7 @@ class RoleAccessTest extends TestCase
     private const STUDENT_ONLY = [
         '/search',
         '/bookings',
+        '/badges',
     ];
 
     private const TUTOR_ONLY = [

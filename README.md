@@ -113,6 +113,7 @@ app is in use. Every test builds its own rows, so the result does not depend on 
 | `tests/Feature/AuthTest.php` | Registration as student/tutor, adviser role rejected server-side, BCrypt hashing, login/logout, wrong-password rejection, guest redirects |
 | `tests/Feature/RoleAccessTest.php` | The `role` middleware on every protected route group — students cannot reach tutor/adviser screens, tutors cannot reach student screens, adviser only sees the report, and writes are blocked too, not just page views |
 | `tests/Feature/BookingAcceptTest.php` | The accept transaction: session + slot flag + request status written together, rollback when a second student races for the same slot, no double accept, no past slot, other tutors get 404, students get 403 |
+| `tests/Feature/BadgeTest.php` | The badge system: completing a session awards one badge, a second completion does not, a repeat subject reuses the badge definition, students only see their own badges, tutors and the adviser get 403, and the backfill command is idempotent |
 
 ---
 
@@ -163,6 +164,8 @@ All tables are InnoDB and reachable only through Laravel migrations. Every forei
 | `sessions` | The booked tutoring session | unique `booking_request_id` (one session per accepted request) |
 | `ratings` | Student feedback after a session | unique `session_id` (one rating per session), score 1–5 |
 | `messages` | Chat between the student and the tutor | one thread per accepted `booking_request_id`, `read_at` marks messages the other side has not opened |
+| `badges` | Badge definitions, one per subject | `subject_id` unique, created the first time it is needed |
+| `student_badges` | Badges a student earned | unique `session_id` (one badge per session), unique `reference` code |
 
 A tutor's average rating is never stored — it is calculated with a query over `ratings`.
 
@@ -243,6 +246,7 @@ Operational notes:
 | 8 | Activity report + Chart.js | Done |
 | 9 | Polish, feature tests, README, deployment notes | Done |
 | 10 | Database export and ERD screenshots | Done |
+| 11 | Session badges | Done |
 
 ## Chat
 
@@ -257,6 +261,29 @@ the tutor's sessions list.
   on the conversation list.
 - Messages are saved and the page reloads on send. There is no live push, so a reply appears the
   next time the page is opened or refreshed.
+
+## Badges
+
+A student earns a badge the moment their tutor marks a session as completed. The badge is proof
+of that finished session, so it keeps the subject, the tutor, the date and time, and a reference
+code such as `SKL-IT210-0001`.
+
+- The shelf is at **/badges**, linked from **Badges** in the navigation and shown as a card on the
+  student's profile page.
+- One badge definition per subject, so the same "Database Management Systems Session Badge" is
+  given to every student who finishes an IT210 session. Each student's row in `student_badges`
+  is their own copy with their own tutor, date and reference. Repeat a subject and the card shows
+  how many times you earned it.
+- The badge is written in the same transaction as the completion, so a session cannot be completed
+  without its badge, and `unique(session_id)` stops a second badge for the same session.
+- Only students can open `/badges`; the role middleware returns 403 for tutors and the adviser.
+- Completed sessions from before this feature can be given their badges once:
+
+  ```bash
+  php artisan badges:backfill
+  ```
+
+  The command is safe to run again — it skips sessions that already have a badge.
 
 ## Future improvements (out of scope for this capstone)
 

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdviserReportController;
+use App\Http\Controllers\BadgeController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\DashboardController;
@@ -52,6 +53,8 @@ Route::middleware(['auth', 'role:student'])->group(function () {
 
     Route::get('/bookings', [BookingController::class, 'index'])->name('bookings.index');
     Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.store');
+
+    Route::get('/badges', [BadgeController::class, 'index'])->name('badges.index');
 
     Route::post('/sessions/{session}/rating', [RatingController::class, 'store'])->name('ratings.store');
 });

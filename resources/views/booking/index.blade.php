@@ -138,6 +138,21 @@
                                             <x-primary-button>{{ __('Submit rating') }}</x-primary-button>
                                         </form>
                                     @endif
+
+                                    @if ($booking->session->badge)
+                                        <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-accent/25 bg-accent/5 px-3 py-2">
+                                            <span class="font-display text-xs font-bold uppercase tracking-[0.2em] text-accent">
+                                                &#9733; {{ $booking->session->badge->badge->subject->course_code }} badge earned
+                                            </span>
+                                            <span class="text-xs text-sage">
+                                                {{ $booking->session->badge->awarded_at->format('M j, Y, g:i A') }}
+                                                &middot; {{ $booking->session->badge->reference }}
+                                            </span>
+                                            <a href="{{ route('badges.index') }}" class="font-display text-xs font-bold uppercase tracking-[0.2em] text-accent hover:text-accent/80">
+                                                View shelf &rarr;
+                                            </a>
+                                        </div>
+                                    @endif
                                 @else
                                     <p class="text-xs uppercase tracking-[0.2em] text-sage">Your tutor marks this session completed after it happens — then you can rate it.</p>
                                 @endif

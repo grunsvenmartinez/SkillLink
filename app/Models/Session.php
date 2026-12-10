@@ -70,6 +70,14 @@ class Session extends Model
         return $this->hasOne(Rating::class);
     }
 
+    /**
+     * The badge the student earns when this session is completed.
+     */
+    public function badge(): HasOne
+    {
+        return $this->hasOne(StudentBadge::class);
+    }
+
     public function scopeCompleted(Builder $query): Builder
     {
         return $query->where('status', self::STATUS_COMPLETED);

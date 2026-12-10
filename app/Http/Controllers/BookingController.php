@@ -19,7 +19,7 @@ class BookingController extends Controller
     {
         $bookings = $request->user()
             ->bookingRequestsAsStudent()
-            ->with(['tutor', 'subject', 'availabilitySlot', 'session.rating'])
+            ->with(['tutor', 'subject', 'availabilitySlot', 'session.rating', 'session.badge.badge'])
             ->orderByDesc('created_at')
             ->get();
 

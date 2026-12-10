@@ -20,6 +20,10 @@
                         <x-nav-link :href="route('bookings.index')" :active="request()->routeIs('bookings.*')">
                             {{ __('My bookings') }}
                         </x-nav-link>
+
+                        <x-nav-link :href="route('badges.index')" :active="request()->routeIs('badges.*')">
+                            {{ __('Badges') }}
+                        </x-nav-link>
                     @else
                         <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                             {{ __('Dashboard') }}
@@ -117,6 +121,10 @@
 
                 <x-responsive-nav-link :href="route('bookings.index')" :active="request()->routeIs('bookings.*')">
                     {{ __('My bookings') }}
+                </x-responsive-nav-link>
+
+                <x-responsive-nav-link :href="route('badges.index')" :active="request()->routeIs('badges.*')">
+                    {{ __('Badges') }}
                 </x-responsive-nav-link>
             @else
                 <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">

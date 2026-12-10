@@ -96,6 +96,12 @@
                         </div>
 
                         <div class="flex flex-wrap items-center gap-4">
+                            @if ($session->badge)
+                                <span class="rounded-full border border-accent/40 bg-accent/10 px-3 py-1 font-display text-[0.65rem] font-bold uppercase tracking-[0.15em] text-accent">
+                                    &#9733; Badge {{ $session->badge->reference }}
+                                </span>
+                            @endif
+
                             <a href="{{ route('chats.show', $session->booking_request_id) }}"
                                class="font-display text-xs font-bold uppercase tracking-[0.2em] text-accent hover:text-accent/80">
                                 Message &rarr;

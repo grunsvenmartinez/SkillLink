@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Session;
+use App\Support\BadgeAwarder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class TutorSessionController extends Controller
@@ -17,7 +19,7 @@ class TutorSessionController extends Controller
     {
         $sessions = $request->user()
             ->sessionsAsTutor()
-            ->with(['student', 'subject', 'rating'])
+            ->with(['student', 'subject', 'rating', 'badge'])
             ->orderBy('starts_at')
             ->get();
 
@@ -41,11 +43,18 @@ class TutorSessionController extends Controller
             ]);
         }
 
-        $session->update([
-            'status' => Session::STATUS_COMPLETED,
-            'completed_at' => now(),
-        ]);
+        // Completing the session and giving the badge happen together.
+        DB::transaction(function () use ($session) {
+            $session->update([
+                'status' => Session::STATUS_COMPLETED,
+                'completed_at' => now(),
+            ]);
 
-        return back()->with('status', 'Session marked completed. '.$session->student->name.' can now rate it.');
+            BadgeAwarder::awardFor($session->fresh());
+        });
+
+        return back()->with('status', 'Session marked completed. '
+            .$session->student->name.' earned the '.$session->subject->course_code
+            .' badge and can now rate it.');
     }
 }

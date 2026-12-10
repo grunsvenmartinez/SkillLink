@@ -148,4 +148,12 @@ class User extends Authenticatable
     {
         return $this->hasMany(Rating::class, 'tutor_id');
     }
+
+    /**
+     * Badges this student has earned from finished sessions.
+     */
+    public function badges(): HasMany
+    {
+        return $this->hasMany(StudentBadge::class, 'student_id');
+    }
 }

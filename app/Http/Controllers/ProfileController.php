@@ -16,8 +16,13 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): View
     {
+        $user = $request->user();
+
         return view('profile.edit', [
-            'user' => $request->user(),
+            'user' => $user,
+            'badges' => $user->isStudent()
+                ? $user->badges()->with(['badge.subject', 'tutor'])->orderByDesc('awarded_at')->limit(4)->get()
+                : collect(),
         ]);
     }
 

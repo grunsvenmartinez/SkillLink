@@ -8,6 +8,7 @@ use App\Models\Rating;
 use App\Models\Session;
 use App\Models\Subject;
 use App\Models\User;
+use App\Support\BadgeAwarder;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 
@@ -140,6 +141,10 @@ class DemoActivitySeeder extends Seeder
             }
         }
 
-        $this->command->info('Demo activity seeded: '.Session::count().' sessions, '.Rating::count().' ratings');
+        // Seeded completed sessions earn their badges too.
+        $badges = BadgeAwarder::backfill();
+
+        $this->command->info('Demo activity seeded: '.Session::count().' sessions, '
+            .Rating::count().' ratings, '.$badges.' badges');
     }
 }
