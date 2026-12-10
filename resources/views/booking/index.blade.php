@@ -93,6 +93,10 @@
                                 @endif
                             </div>
 
+                            <a href="{{ route('chats.show', $booking) }}" class="mt-3 inline-block font-display text-xs font-bold uppercase tracking-[0.2em] text-accent hover:text-accent/80">
+                                Message {{ $booking->tutor->name }} &rarr;
+                            </a>
+
                             <div class="mt-4 border-t border-accent/20 pt-4">
                                 @if ($booking->session->isCompleted())
                                     @if ($booking->session->rating)

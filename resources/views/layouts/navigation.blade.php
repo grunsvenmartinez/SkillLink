@@ -44,6 +44,12 @@
                         </x-nav-link>
                     @endif
 
+                    @if (Auth::user()->isStudent() || Auth::user()->isTutor())
+                        <x-nav-link :href="route('chats.index')" :active="request()->routeIs('chats.*')">
+                            {{ __('Messages') }}
+                        </x-nav-link>
+                    @endif
+
                     @if (Auth::user()->isAdviser())
                         <x-nav-link :href="route('adviser.report')" :active="request()->routeIs('adviser.*')">
                             {{ __('Activity report') }}
@@ -133,6 +139,12 @@
 
                 <x-responsive-nav-link :href="route('tutor.sessions.index')" :active="request()->routeIs('tutor.sessions.*')">
                     {{ __('Sessions') }}
+                </x-responsive-nav-link>
+            @endif
+
+            @if (Auth::user()->isStudent() || Auth::user()->isTutor())
+                <x-responsive-nav-link :href="route('chats.index')" :active="request()->routeIs('chats.*')">
+                    {{ __('Messages') }}
                 </x-responsive-nav-link>
             @endif
 

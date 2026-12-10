@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdviserReportController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\ChatController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RatingController;
@@ -38,6 +39,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    // Chats. Both roles share them; the controller checks the booking request.
+    Route::get('/chats', [ChatController::class, 'index'])->name('chats.index');
+    Route::get('/chats/{bookingRequest}', [ChatController::class, 'show'])->name('chats.show');
+    Route::post('/chats/{bookingRequest}', [ChatController::class, 'store'])->name('chats.store');
 });
 
 Route::middleware(['auth', 'role:student'])->group(function () {

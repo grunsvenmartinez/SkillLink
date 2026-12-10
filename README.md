@@ -120,8 +120,8 @@ app is in use. Every test builds its own rows, so the result does not depend on 
 
 | Role | How it is created | What they can do |
 |---|---|---|
-| Student | Registration | Search subjects, book sessions, rate completed sessions |
-| Tutor | Registration | Maintain profile and subjects, set availability, accept or decline requests |
+| Student | Registration | Search subjects, book sessions, chat with the tutor, rate completed sessions |
+| Tutor | Registration | Maintain profile and subjects, set availability, accept or decline requests, chat with students |
 | Adviser | Seeder only | View the activity report across all tutors |
 
 Roles are enforced **server-side** with middleware on every protected route — not by hiding buttons.
@@ -162,6 +162,7 @@ All tables are InnoDB and reachable only through Laravel migrations. Every forei
 | `booking_requests` | A student asking a tutor for a slot | status: pending / accepted / declined / cancelled |
 | `sessions` | The booked tutoring session | unique `booking_request_id` (one session per accepted request) |
 | `ratings` | Student feedback after a session | unique `session_id` (one rating per session), score 1–5 |
+| `messages` | Chat between the student and the tutor | one thread per accepted `booking_request_id`, `read_at` marks messages the other side has not opened |
 
 A tutor's average rating is never stored — it is calculated with a query over `ratings`.
 
@@ -243,9 +244,22 @@ Operational notes:
 | 9 | Polish, feature tests, README, deployment notes | Done |
 | 10 | Database export and ERD screenshots | Done |
 
+## Chat
+
+A conversation opens as soon as the tutor accepts a booking request. Both people reach it from
+**Messages** in the navigation, from an accepted booking on the student's bookings page, or from
+the tutor's sessions list.
+
+- The chat belongs to the booking request, so one accepted request means one conversation.
+- Only the student and the tutor of that request can open or write in it. Anyone else gets a 404.
+  Pending, declined and cancelled requests have no chat.
+- Opening a conversation marks the other person's messages as read, which drives the "new" badge
+  on the conversation list.
+- Messages are saved and the page reloads on send. There is no live push, so a reply appears the
+  next time the page is opened or refreshed.
+
 ## Future improvements (out of scope for this capstone)
 
-- In-app messaging between students and tutors
 - Adviser verification/approval of tutor profiles
 - Resource and study-notes repository
 - Study group creation and joining (booking is 1-to-1 only)

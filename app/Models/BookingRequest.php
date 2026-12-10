@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class BookingRequest extends Model
@@ -59,6 +60,15 @@ class BookingRequest extends Model
         return $this->hasOne(Session::class);
     }
 
+    /**
+     * The chat between the student and the tutor. Only an accepted request
+     * opens one.
+     */
+    public function messages(): HasMany
+    {
+        return $this->hasMany(Message::class);
+    }
+
     public function scopePending(Builder $query): Builder
     {
         return $query->where('status', self::STATUS_PENDING);
@@ -67,5 +77,28 @@ class BookingRequest extends Model
     public function isPending(): bool
     {
         return $this->status === self::STATUS_PENDING;
+    }
+
+    public function isAccepted(): bool
+    {
+        return $this->status === self::STATUS_ACCEPTED;
+    }
+
+    /**
+     * True when the given user is either the student or the tutor here.
+     */
+    public function involves(User $user): bool
+    {
+        $id = (int) $user->getKey();
+
+        return (int) $this->student_id === $id || (int) $this->tutor_id === $id;
+    }
+
+    /**
+     * The person on the other side of the conversation.
+     */
+    public function otherParty(User $user): User
+    {
+        return (int) $this->student_id === (int) $user->getKey() ? $this->tutor : $this->student;
     }
 }

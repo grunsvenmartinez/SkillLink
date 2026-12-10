@@ -105,9 +105,17 @@
                             <span class="text-sage">· {{ $booking->subject->course_code }} · {{ $booking->availabilitySlot->starts_at->format('M j, g:i A') }}</span>
                         </div>
 
-                        <span class="text-xs uppercase tracking-wider {{ $booking->status === 'accepted' ? 'text-accent' : 'text-sage' }}">
-                            {{ $booking->status }}
-                        </span>
+                        <div class="flex items-center gap-4">
+                            <span class="text-xs uppercase tracking-wider {{ $booking->status === 'accepted' ? 'text-accent' : 'text-sage' }}">
+                                {{ $booking->status }}
+                            </span>
+
+                            @if ($booking->status === 'accepted')
+                                <a href="{{ route('chats.show', $booking) }}" class="font-display text-xs font-bold uppercase tracking-[0.2em] text-accent hover:text-accent/80">
+                                    Message &rarr;
+                                </a>
+                            @endif
+                        </div>
                     </li>
                 @endforeach
             </ul>

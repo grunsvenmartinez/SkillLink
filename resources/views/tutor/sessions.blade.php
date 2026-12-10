@@ -50,13 +50,21 @@
                             @endif
                         </div>
 
-                        <form method="POST" action="{{ route('tutor.sessions.complete', $session) }}"
-                                onsubmit="return confirm('Mark this session as completed?');">
-                            @csrf
-                            <button type="submit" class="rounded-lg bg-accent px-4 py-2 font-display text-xs font-bold uppercase tracking-[0.15em] text-ink transition hover:bg-accent/90">
-                                Mark completed
-                            </button>
-                        </form>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <a href="{{ route('chats.show', $session->booking_request_id) }}"
+                               class="font-display text-xs font-bold uppercase tracking-[0.2em] text-accent hover:text-accent/80">
+                                Message &rarr;
+                            </a>
+
+                            <form method="POST" action="{{ route('tutor.sessions.complete', $session) }}"
+                                    onsubmit="return confirm('Mark this session as completed?');">
+                                @csrf
+
+                                <button type="submit" class="rounded-lg bg-accent px-4 py-2 font-display text-xs font-bold uppercase tracking-[0.15em] text-ink transition hover:bg-accent/90">
+                                    Mark completed
+                                </button>
+                            </form>
+                        </div>
                     </li>
                 @endforeach
             </ul>
@@ -87,16 +95,23 @@
                             </p>
                         </div>
 
-                        @if ($session->rating)
-                            <div class="text-right">
-                                <p class="font-display text-sm font-bold text-accent">&#9733; {{ $session->rating->score }}/5</p>
-                                @if ($session->rating->comment)
-                                    <p class="max-w-xs text-xs italic text-sage">&ldquo;{{ $session->rating->comment }}&rdquo;</p>
-                                @endif
-                            </div>
-                        @else
-                            <span class="text-xs uppercase tracking-[0.2em] text-sage">Not rated yet</span>
-                        @endif
+                        <div class="flex flex-wrap items-center gap-4">
+                            <a href="{{ route('chats.show', $session->booking_request_id) }}"
+                               class="font-display text-xs font-bold uppercase tracking-[0.2em] text-accent hover:text-accent/80">
+                                Message &rarr;
+                            </a>
+
+                            @if ($session->rating)
+                                <div class="text-right">
+                                    <p class="font-display text-sm font-bold text-accent">&#9733; {{ $session->rating->score }}/5</p>
+                                    @if ($session->rating->comment)
+                                        <p class="max-w-xs text-xs italic text-sage">&ldquo;{{ $session->rating->comment }}&rdquo;</p>
+                                    @endif
+                                </div>
+                            @else
+                                <span class="text-xs uppercase tracking-[0.2em] text-sage">Not rated yet</span>
+                            @endif
+                        </div>
                     </li>
                 @endforeach
             </ul>
