@@ -1,6 +1,6 @@
 # SkillLink Campus
 
-**Student Peer Tutoring & Study Group Matcher** — a Laravel (Blade) capstone project by Group 4MAN.
+**Student Peer Tutoring** — a Laravel (Blade) capstone project by Group 4MAN.
 
 Students search for a course code or subject name, view tutors with ratings and availability,
 send a booking request, and once the tutor accepts, the student receives a session link or
