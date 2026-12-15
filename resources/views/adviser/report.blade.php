@@ -130,9 +130,12 @@
         const sage = '#AFC2B6';
         const grid = 'rgba(175, 194, 182, 0.12)';
 
-        const baseOptions = {
+        // Chart.js changes the options object in place, so every chart needs its
+        // own fresh object. A shared object breaks the scales of the second chart.
+        const makeOptions = (indexAxis = 'x') => ({
             responsive: true,
             maintainAspectRatio: false,
+            indexAxis,
             plugins: {
                 legend: { display: false },
                 tooltip: { backgroundColor: '#10281F', borderColor: accent, borderWidth: 1 },
@@ -148,7 +151,7 @@
                     grid: { color: grid },
                 },
             },
-        };
+        });
 
         new Chart(document.getElementById('subjectChart'), {
             type: 'bar',
@@ -162,7 +165,7 @@
                     maxBarThickness: 48,
                 }],
             },
-            options: baseOptions,
+            options: makeOptions(),
         });
 
         new Chart(document.getElementById('tutorChart'), {
@@ -177,7 +180,7 @@
                     maxBarThickness: 28,
                 }],
             },
-            options: { ...baseOptions, indexAxis: 'y' },
+            options: makeOptions('y'),
         });
     </script>
 </x-app-layout>
