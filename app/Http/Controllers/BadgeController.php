@@ -22,7 +22,6 @@ class BadgeController extends Controller
         return view('badges.index', [
             'badges' => $badges,
             'subjectCount' => $badges->pluck('subject_id')->unique()->count(),
-            'perSubject' => $badges->countBy('subject_id'),
         ]);
     }
 }

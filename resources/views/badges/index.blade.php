@@ -47,9 +47,6 @@
                     <div class="min-w-0">
                         <p class="font-display text-[0.7rem] font-bold uppercase tracking-[0.25em] text-sage">
                             Session badge
-                            @if (($perSubject[$earned->subject_id] ?? 0) > 1)
-                                <span class="text-accent">&times;{{ $perSubject[$earned->subject_id] }}</span>
-                            @endif
                         </p>
 
                         <h3 class="mt-1 font-display text-lg font-bold uppercase leading-tight tracking-wide text-cream">
@@ -76,7 +73,7 @@
             <p class="mt-2 text-sm leading-relaxed text-sage">
                 One badge for each subject, given the moment your tutor marks a session completed.
                 Each badge keeps the subject, the tutor who ran the session, the date and time, and a
-                reference code. Repeat a subject and the badge shows how many times you earned it.
+                reference code.
             </p>
         </div>
     @endif
